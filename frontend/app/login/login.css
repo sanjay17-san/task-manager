@@ -1,0 +1,64 @@
+.login-background {
+  background: linear-gradient(
+    -45deg,
+    #0f172a,
+    #2563eb,
+    #9333ea,
+    #0891b2
+  ) !important;
+
+  background-size: 400% 400% !important;
+  animation: loginGradient 6s ease infinite !important;
+}
+
+@keyframes loginGradient {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.floating-shape {
+  animation: loginFloat 4s ease-in-out infinite;
+}
+
+@keyframes loginFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-40px);
+  }
+}
+
+.login-card {
+  animation: loginSlide 0.8s ease-out;
+}
+
+@keyframes loginSlide {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-background,
+  .floating-shape,
+  .login-card {
+    animation: none !important;
+  }
+}
