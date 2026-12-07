@@ -4,15 +4,18 @@ import { Mail, Lock, Eye, EyeOff, ListTodo } from "lucide-react";
 import { useState } from "react";
 import Link from "next/link";
 import "./login.css";
+import { login } from "../../lib/auth";
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginFormData } from "../../schemas/authSchema";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
 
 export default function LoginPage() {
 const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
+  const { refreshUser } = useAuth();
   
 
   const {
@@ -29,10 +32,24 @@ const router = useRouter();
   });
 
   // Form submission
-  const onSubmit = () => {
-     router.push("/");
-  };
+   const onSubmit = async (data: {
+  email: string;
+  password: string;
+}) => {
+  try {
+    await login(data.email, data.password);
 
+    await refreshUser();
+
+    router.push("/");
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Login failed"
+    );
+  }
+};
   return (
     <div className="login-background relative min-h-screen flex items-center justify-center overflow-hidden p-4">
 

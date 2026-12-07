@@ -13,7 +13,7 @@ import {
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-
+import {register as registerUser } from "../../lib/auth";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -49,10 +49,29 @@ export default function RegisterPage() {
   });
 
   // Registration form submission
-  const onSubmit = () => {
-    alert("Registration validation successful!");
+   const onSubmit = async (data: {
+  name: string;
+  email: string;
+  password: string;
+}) => {
+  try {
+    await registerUser(
+      data.name,
+      data.email,
+      data.password
+    );
+
+    alert("Registration successful");
+
     router.push("/login");
-  };
+  } catch (error) {
+    alert(
+      error instanceof Error
+        ? error.message
+        : "Registration failed"
+    );
+  }
+};
 
   return (
     <div className="login-background relative min-h-screen flex items-center justify-center overflow-hidden p-4">
